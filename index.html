@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Luxe Salon</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0f0f0f;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav h2 {
+    font-family: 'Playfair Display', serif;
+    color: gold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 400;
+}
+
+nav a:hover {
+    color: gold;
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 60px;
+    color: gold;
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 20px;
+    max-width: 600px;
+}
+
+.btn {
+    margin-top: 30px;
+    padding: 15px 35px;
+    background: gold;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* SERVICES SECTION */
+.services {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.services h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 40px;
+    color: gold;
+}
+
+/* TABS */
+.tabs {
+    margin-bottom: 40px;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    margin: 10px;
+    border: 1px solid gold;
+    background: transparent;
+    color: gold;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: gold;
+    color: black;
+}
+
+.tab-content {
+    display: none;
+    max-width: 900px;
+    margin: auto;
+}
+
+.tab-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.tab-content li {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,215,0,0.3);
+}
+
+/* FOOTER */
+footer {
+    background: #000;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    color: gray;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+    <h2>Velvet Luxe</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Book</a>
+        <a href="#">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Luxury Beauty Experience</h1>
+    <p>Indulge in elegance, sophistication & premium salon services crafted for perfection.</p>
+    <button class="btn">Book Appointment</button>
+</section>
+
+<section class="services">
+    <h2>Our Premium Services</h2>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('hair')">Hair</button>
+        <button class="tab-btn" onclick="openTab('skin')">Skin</button>
+        <button class="tab-btn" onclick="openTab('nails')">Nails</button>
+        <button class="tab-btn" onclick="openTab('bridal')">Bridal</button>
+        <button class="tab-btn" onclick="openTab('spa')">Spa</button>
+    </div>
+
+    <div id="hair" class="tab-content" style="display:block;">
+        <ul>
+            <li>Luxury Haircut & Styling</li>
+            <li>Hair Coloring & Highlights</li>
+            <li>Keratin & Smoothening</li>
+            <li>Hair Spa Therapy</li>
+            <li>Rebonding & Extensions</li>
+        </ul>
+    </div>
+
+    <div id="skin" class="tab-content">
+        <ul>
+            <li>Gold & Diamond Facial</li>
+            <li>Hydra Facial</li>
+            <li>Detan & Cleanup</li>
+            <li>Waxing & Threading</li>
+            <li>Body Polishing</li>
+        </ul>
+    </div>
+
+    <div id="nails" class="tab-content">
+        <ul>
+            <li>Luxury Manicure</li>
+            <li>Pedicure Spa</li>
+            <li>Gel Polish</li>
+            <li>Nail Extensions</li>
+            <li>Nail Art Design</li>
+        </ul>
+    </div>
+
+    <div id="bridal" class="tab-content">
+        <ul>
+            <li>Bridal Makeup</li>
+            <li>Pre-Bridal Package</li>
+            <li>Engagement Makeup</li>
+            <li>Party Makeup</li>
+            <li>Bridal Hair Styling</li>
+        </ul>
+    </div>
+
+    <div id="spa" class="tab-content">
+        <ul>
+            <li>Full Body Massage</li>
+            <li>Aromatherapy</li>
+            <li>Hot Stone Therapy</li>
+            <li>Head & Foot Massage</li>
+            <li>Relaxation Spa Therapy</li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    © 2026 Velvet Luxe Salon | Designed with Elegance
+</footer>
+
+<script>
+function openTab(tabName) {
+    var contents = document.getElementsByClassName("tab-content");
+    var buttons = document.getElementsByClassName("tab-btn");
+
+    for (var i = 0; i < contents.length; i++) {
+        contents[i].style.display = "none";
+    }
+
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove("active");
+    }
+
+    document.getElementById(tabName).style.display = "block";
+    event.currentTarget.classList.add("active");
+}
+</script>
+
+</body>
+</html>
