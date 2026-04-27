@@ -1,266 +1,338 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Velvet Luxe Salon</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #0f0f0f;
-    color: white;
-}
-
-/* NAVBAR */
-nav {
-    position: fixed;
-    width: 100%;
-    padding: 20px 50px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-}
-
-nav h2 {
-    font-family: 'Playfair Display', serif;
-    color: gold;
-    letter-spacing: 2px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-weight: 400;
-}
-
-nav a:hover {
-    color: gold;
-}
-
-/* HERO SECTION */
-.hero {
-    height: 100vh;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-    url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9') center/cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-}
-
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 60px;
-    color: gold;
-}
-
-.hero p {
-    margin-top: 20px;
-    font-size: 20px;
-    max-width: 600px;
-}
-
-.btn {
-    margin-top: 30px;
-    padding: 15px 35px;
-    background: gold;
-    color: black;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    border-radius: 30px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: white;
-}
-
-/* SERVICES SECTION */
-.services {
-    padding: 100px 20px;
-    text-align: center;
-}
-
-.services h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px;
-    margin-bottom: 40px;
-    color: gold;
-}
-
-/* TABS */
-.tabs {
-    margin-bottom: 40px;
-}
-
-.tab-btn {
-    padding: 12px 25px;
-    margin: 10px;
-    border: 1px solid gold;
-    background: transparent;
-    color: gold;
-    cursor: pointer;
-    border-radius: 30px;
-    transition: 0.3s;
-}
-
-.tab-btn:hover,
-.tab-btn.active {
-    background: gold;
-    color: black;
-}
-
-.tab-content {
-    display: none;
-    max-width: 900px;
-    margin: auto;
-}
-
-.tab-content ul {
-    list-style: none;
-    padding: 0;
-}
-
-.tab-content li {
-    padding: 12px;
-    border-bottom: 1px solid rgba(255,215,0,0.3);
-}
-
-/* FOOTER */
-footer {
-    background: #000;
-    text-align: center;
-    padding: 30px;
-    margin-top: 50px;
-    color: gray;
-}
-
-/* RESPONSIVE */
-@media(max-width:768px){
-    .hero h1 {
-        font-size: 40px;
-    }
-}
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Osmly Unisex Salon - Premium Hair, Beauty & Makeup Services in Crossing Republik, Ghaziabad. Easy online booking with WhatsApp confirmation.">
+    <title>Osmly Unisex Salon | Luxury Beauty in Ghaziabad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://picsum.photos/id/1015/2000/1200');
+            background-size: cover;
+            background-position: center;
+        }
+        body {
+            background: linear-gradient(to bottom, #4c1d95, #831843);
+            min-height: 100vh;
+        }
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link.active { color: #ec4899; border-bottom: 3px solid #ec4899; }
+        .time-slot { transition: all 0.2s; }
+        .time-slot.available:hover { background-color: #db2777; color: white; transform: scale(1.05); }
+        .service-card { transition: all 0.3s; }
+        .service-card:hover { transform: translateY(-8px); }
+        @media (max-width: 640px) {
+            .time-slot { padding: 12px 8px; font-size: 0.875rem; }
+        }
+    </style>
 </head>
-<body>
+<body class="text-zinc-100 font-sans">
 
-<nav>
-    <h2>Velvet Luxe</h2>
-    <div>
-        <a href="#">Home</a>
-        <a href="#">Services</a>
-        <a href="#">Book</a>
-        <a href="#">Contact</a>
+    <!-- Navbar (Mobile-friendly) -->
+    <nav class="bg-black/90 backdrop-blur-md border-b border-pink-500/30 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl">O</div>
+                <h1 class="text-2xl sm:text-3xl font-serif tracking-widest">OSMLY</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm uppercase tracking-widest font-medium">
+                <a onclick="showTab(0)" class="nav-link cursor-pointer active">Home</a>
+                <a onclick="showTab(1)" class="nav-link cursor-pointer">Services</a>
+                <a onclick="showTab(2)" class="nav-link cursor-pointer">About</a>
+                <a onclick="showTab(3)" class="nav-link cursor-pointer">Gallery</a>
+                <a onclick="showTab(4)" class="nav-link cursor-pointer">Book Now</a>
+            </div>
+            <button onclick="showTab(4)" class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-6 py-3 rounded-3xl text-sm font-semibold transition">Book Now</button>
+        </div>
+    </nav>
+
+    <!-- Tab Contents -->
+    <div id="tab-content">
+
+        <!-- HOME -->
+        <div id="tab-0" class="tab">
+            <section class="hero-bg h-screen flex items-center text-center px-4">
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-5xl sm:text-6xl md:text-7xl font-serif leading-tight mb-6">Discover Your<br>Most Beautiful Self</h2>
+                    <p class="text-xl md:text-2xl text-pink-100 mb-10">Premium Unisex Salon • Crossing Republik, Ghaziabad</p>
+                    <button onclick="showTab(4)" class="bg-white text-purple-950 px-10 py-5 rounded-3xl text-lg font-semibold hover:bg-pink-100 transition">Book Appointment Now</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- SERVICES -->
+        <div id="tab-1" class="tab hidden py-16 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <h2 class="text-4xl md:text-5xl font-serif text-center mb-4">Our Services</h2>
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-12">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div id="tab-2" class="tab hidden py-16 md:py-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-serif mb-8">About Osmly</h2>
+                <p class="text-lg text-pink-100 leading-relaxed">A modern unisex salon offering expert hair, skin, makeup, and grooming services in a luxurious, hygienic environment. Your beauty, our passion.</p>
+            </div>
+        </div>
+
+        <!-- GALLERY -->
+        <div id="tab-3" class="tab hidden py-16 md:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <h2 class="text-4xl md:text-5xl font-serif text-center mb-12">Our Transformations</h2>
+                <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ADVANCED BOOKING -->
+        <div id="tab-4" class="tab hidden py-16 md:py-20">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6">
+                <h2 class="text-4xl md:text-5xl font-serif text-center mb-10">Book Your Appointment</h2>
+
+                <form id="booking-form" class="bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-10 rounded-3xl space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm mb-2">Full Name</label>
+                            <input type="text" id="name" required class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:border-pink-400 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">Phone</label>
+                            <input type="tel" id="phone" value="9654942294" required class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:border-pink-400 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm mb-2">Service</label>
+                        <select id="service" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:border-pink-400 outline-none">
+                            <!-- JS populated -->
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm mb-2">Preferred Stylist</label>
+                        <select id="stylist" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:border-pink-400 outline-none">
+                            <option value="Any Stylist">Any Stylist</option>
+                            <option value="Priya Sharma">Priya Sharma (Senior Stylist)</option>
+                            <option value="Rahul Verma">Rahul Verma (Hair Expert)</option>
+                            <option value="Ananya Singh">Ananya Singh (Makeup Artist)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm mb-2">Date</label>
+                            <input type="text" id="date" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:border-pink-400 outline-none cursor-pointer">
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-2">Time Slot</label>
+                            <div id="time-slots" class="grid grid-cols-3 gap-3 text-sm">
+                                <!-- Dynamic slots -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm mb-2">Notes</label>
+                        <textarea id="notes" rows="3" class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 focus:border-pink-400 outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-pink-500 to-purple-600 py-5 rounded-3xl text-lg font-semibold transition">Confirm Booking via WhatsApp</button>
+                </form>
+
+                <div id="whatsapp-section" class="hidden mt-10 bg-emerald-900/80 border border-emerald-500 p-8 rounded-3xl text-center">
+                    <h3 class="text-2xl font-medium mb-4 text-emerald-300">Booking Requested Successfully!</h3>
+                    <p id="booking-summary" class="text-emerald-100 mb-8"></p>
+                    <a id="whatsapp-btn" href="#" target="_blank" class="inline-flex items-center gap-3 bg-green-600 hover:bg-green-700 w-full py-5 rounded-3xl text-xl font-medium">
+                        <i class="fab fa-whatsapp text-3xl"></i> Confirm on WhatsApp
+                    </a>
+                    <p class="text-xs mt-6 text-emerald-200">You will receive a reminder 24 hours before your appointment.</p>
+                </div>
+            </div>
+        </div>
     </div>
-</nav>
 
-<section class="hero">
-    <h1>Luxury Beauty Experience</h1>
-    <p>Indulge in elegance, sophistication & premium salon services crafted for perfection.</p>
-    <button class="btn">Book Appointment</button>
-</section>
+    <!-- Footer with Social Icons -->
+    <footer class="bg-black/90 py-12 text-center">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-center gap-8 text-3xl mb-8">
+                <a href="https://www.instagram.com/osmlysalon/" target="_blank" class="hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/OsmlySalon/" target="_blank" class="hover:text-pink-400"><i class="fab fa-facebook"></i></a>
+                <a href="https://wa.me/919654942294" target="_blank" class="hover:text-green-400"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p class="text-pink-200">📍 Ajnara Arcade, Crossing Republik, Ghaziabad</p>
+            <p class="text-pink-200 mt-1">📞 <a href="tel:9654942294" class="hover:underline">96549 42294</a></p>
+            <p class="text-xs text-pink-400/70 mt-10">© 2026 Osmly Unisex Salon • All Rights Reserved</p>
+        </div>
+    </footer>
 
-<section class="services">
-    <h2>Our Premium Services</h2>
+    <script>
+        // Services (expanded)
+        const services = [
+            { name: "Premium Haircut & Styling", price: "₹899", duration: "45 min" },
+            { name: "Keratin Smoothening", price: "₹4499", duration: "180 min" },
+            { name: "Global Hair Color", price: "₹2999", duration: "120 min" },
+            { name: "Bridal Makeup", price: "₹8999", duration: "150 min" },
+            { name: "Hydra Facial Glow", price: "₹2499", duration: "60 min" },
+            { name: "Gel Nail Extension", price: "₹1499", duration: "90 min" },
+            { name: "Hair Extensions", price: "₹5999", duration: "180 min" },
+            { name: "Skin Brightening Facial", price: "₹1999", duration: "75 min" },
+            { name: "Men's Grooming Package", price: "₹1299", duration: "60 min" },
+            { name: "L'Oreal Hair Spa", price: "₹1499", duration: "60 min" }
+        ];
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="openTab('hair')">Hair</button>
-        <button class="tab-btn" onclick="openTab('skin')">Skin</button>
-        <button class="tab-btn" onclick="openTab('nails')">Nails</button>
-        <button class="tab-btn" onclick="openTab('bridal')">Bridal</button>
-        <button class="tab-btn" onclick="openTab('spa')">Spa</button>
-    </div>
+        let selectedDate = null;
+        let selectedTime = null;
+        let selectedStylist = null;
 
-    <div id="hair" class="tab-content" style="display:block;">
-        <ul>
-            <li>Luxury Haircut & Styling</li>
-            <li>Hair Coloring & Highlights</li>
-            <li>Keratin & Smoothening</li>
-            <li>Hair Spa Therapy</li>
-            <li>Rebonding & Extensions</li>
-        </ul>
-    </div>
+        // Simulated booked slots
+        const bookedSlots = {
+            "2026-05-01": ["11:00 AM", "03:00 PM"],
+            "2026-05-02": ["10:30 AM", "02:30 PM", "05:00 PM"]
+        };
 
-    <div id="skin" class="tab-content">
-        <ul>
-            <li>Gold & Diamond Facial</li>
-            <li>Hydra Facial</li>
-            <li>Detan & Cleanup</li>
-            <li>Waxing & Threading</li>
-            <li>Body Polishing</li>
-        </ul>
-    </div>
+        function generateTimeSlots(dateStr) {
+            const container = document.getElementById('time-slots');
+            container.innerHTML = '';
+            const slots = ["10:00 AM","10:30 AM","11:00 AM","11:30 AM","12:00 PM","02:00 PM","02:30 PM","03:00 PM","03:30 PM","04:00 PM","04:30 PM","05:00 PM","05:30 PM","06:00 PM"];
 
-    <div id="nails" class="tab-content">
-        <ul>
-            <li>Luxury Manicure</li>
-            <li>Pedicure Spa</li>
-            <li>Gel Polish</li>
-            <li>Nail Extensions</li>
-            <li>Nail Art Design</li>
-        </ul>
-    </div>
+            const booked = bookedSlots[dateStr] || [];
 
-    <div id="bridal" class="tab-content">
-        <ul>
-            <li>Bridal Makeup</li>
-            <li>Pre-Bridal Package</li>
-            <li>Engagement Makeup</li>
-            <li>Party Makeup</li>
-            <li>Bridal Hair Styling</li>
-        </ul>
-    </div>
+            slots.forEach(slot => {
+                const isBooked = booked.includes(slot);
+                const div = document.createElement('div');
+                div.className = `time-slot text-center py-4 rounded-2xl border text-sm font-medium ${isBooked ? 'bg-zinc-800 border-zinc-600' : 'bg-white/10 border-pink-400 available cursor-pointer'}`;
+                div.textContent = slot;
+                if (!isBooked) {
+                    div.onclick = () => {
+                        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('bg-pink-600', 'text-white'));
+                        div.classList.add('bg-pink-600', 'text-white');
+                        selectedTime = slot;
+                    };
+                }
+                container.appendChild(div);
+            });
+        }
 
-    <div id="spa" class="tab-content">
-        <ul>
-            <li>Full Body Massage</li>
-            <li>Aromatherapy</li>
-            <li>Hot Stone Therapy</li>
-            <li>Head & Foot Massage</li>
-            <li>Relaxation Spa Therapy</li>
-        </ul>
-    </div>
-</section>
+        function populateServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = '';
+            services.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'service-card bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-6 md:p-8';
+                card.innerHTML = `
+                    <h3 class="text-xl font-medium">${s.name}</h3>
+                    <p class="text-pink-200 text-sm mt-1">${s.duration}</p>
+                    <div class="flex justify-between mt-8">
+                        <span class="text-3xl font-bold text-pink-400">${s.price}</span>
+                        <button onclick="quickBook('${s.name}')" class="bg-gradient-to-r from-pink-500 to-purple-600 px-6 py-3 rounded-2xl text-sm">Select</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
 
-<footer>
-    © 2026 Velvet Luxe Salon | Designed with Elegance
-</footer>
+            const select = document.getElementById('service');
+            select.innerHTML = '<option value="">Choose Service</option>';
+            services.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.name;
+                opt.textContent = `${s.name} — ${s.price}`;
+                select.appendChild(opt);
+            });
+        }
 
-<script>
-function openTab(tabName) {
-    var contents = document.getElementsByClassName("tab-content");
-    var buttons = document.getElementsByClassName("tab-btn");
+        function populateGallery() {
+            const images = ["https://picsum.photos/id/201/600/600","https://picsum.photos/id/237/600/600","https://picsum.photos/id/1011/600/600","https://picsum.photos/id/133/600/600","https://picsum.photos/id/180/600/600","https://picsum.photos/id/251/600/600"];
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+            images.forEach(src => {
+                const div = document.createElement('div');
+                div.className = "overflow-hidden rounded-3xl aspect-square";
+                div.innerHTML = `<img src="${src}" class="w-full h-full object-cover hover:scale-110 transition">`;
+                grid.appendChild(div);
+            });
+        }
 
-    for (var i = 0; i < contents.length; i++) {
-        contents[i].style.display = "none";
-    }
+        function quickBook(name) {
+            showTab(4);
+            setTimeout(() => document.getElementById('service').value = name, 400);
+        }
 
-    for (var i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove("active");
-    }
+        function sendToWhatsApp(data) {
+            const phone = "919654942294";
+            const message = encodeURIComponent(
+                `*Osmly Salon Booking Request*\n\n` +
+                `Name: ${data.name}\n` +
+                `Phone: ${data.phone}\n` +
+                `Service: ${data.service}\n` +
+                `Stylist: ${data.stylist}\n` +
+                `Date: ${data.date}\n` +
+                `Time: ${data.time}\n` +
+                `Notes: ${data.notes || 'None'}\n\n` +
+                `Please confirm my slot. Thank you! 💖`
+            );
+            document.getElementById('whatsapp-btn').href = `https://wa.me/${phone}?text=${message}`;
+        }
 
-    document.getElementById(tabName).style.display = "block";
-    event.currentTarget.classList.add("active");
-}
-</script>
+        function initBooking() {
+            const form = document.getElementById('booking-form');
 
+            flatpickr("#date", {
+                dateFormat: "Y-m-d",
+                minDate: "tomorrow",
+                onChange: (dates, dateStr) => {
+                    selectedDate = dateStr;
+                    generateTimeSlots(dateStr);
+                }
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const service = document.getElementById('service').value;
+                const stylist = document.getElementById('stylist').value;
+                const notes = document.getElementById('notes').value.trim();
+
+                if (!selectedDate || !selectedTime || !service) {
+                    alert("Please select date, time, and service.");
+                    return;
+                }
+
+                const data = { name, phone, service, stylist, date: selectedDate, time: selectedTime, notes };
+
+                document.getElementById('whatsapp-section').classList.remove('hidden');
+                document.getElementById('booking-summary').innerHTML = `
+                    <strong>${service}</strong><br>
+                    ${selectedDate} at ${selectedTime}<br>
+                    Stylist: ${stylist}<br>
+                    ${name} • ${phone}
+                `;
+
+                sendToWhatsApp(data);
+            });
+        }
+
+        function showTab(n) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.add('hidden'));
+            document.getElementById(`tab-${n}`).classList.remove('hidden');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            if (document.querySelectorAll('.nav-link')[n]) document.querySelectorAll('.nav-link')[n].classList.add('active');
+        }
+
+        window.onload = () => {
+            showTab(0);
+            populateServices();
+            populateGallery();
+            initBooking();
+        };
+    </script>
 </body>
 </html>
